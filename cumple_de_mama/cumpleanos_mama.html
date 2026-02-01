@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños Mamá! 🎂</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Sección de animación */
+        #animacion {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        #carta {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            position: relative;
+        }
+
+        /* Animación del título */
+        h1 {
+            font-size: 4em;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5),
+                         0 0 40px rgba(255, 255, 255, 0.3);
+            animation: pulso 2s ease-in-out infinite;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        @keyframes pulso {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .corazon {
+            font-size: 3em;
+            animation: latido 1.5s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes latido {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        /* Botón Ver Más */
+        .boton-ver-mas {
+            margin-top: 50px;
+            padding: 20px 50px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50px;
+            font-size: 1.5em;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            animation: rebote 2s ease-in-out infinite;
+        }
+
+        @keyframes rebote {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .boton-ver-mas:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Confeti */
+        .confeti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: caer linear infinite;
+        }
+
+        @keyframes caer {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        /* Carta */
+        .contenedor-carta {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .contenedor-carta::before {
+            content: "💐";
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4em;
+        }
+
+        .titulo-carta {
+            text-align: center;
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .texto-carta {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #333;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .firma {
+            text-align: right;
+            font-size: 1.5em;
+            color: #e91e63;
+            font-style: italic;
+            margin-top: 40px;
+        }
+
+        .decoracion-carta {
+            position: absolute;
+            font-size: 3em;
+            opacity: 0.1;
+        }
+
+        .boton-volver {
+            display: block;
+            margin: 30px auto 0;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 30px;
+            color: #fff;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .boton-volver:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .boton-ver-mas { font-size: 1.2em; padding: 15px 35px; }
+            .contenedor-carta { padding: 40px 30px; }
+            .titulo-carta { font-size: 2em; }
+            .texto-carta { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sección de Animación -->
+    <div id="animacion">
+        <h1>¡Feliz Cumpleaños</h1>
+        <h1>Mamá!</h1>
+        <div class="corazon">❤️</div>
+        
+        <button class="boton-ver-mas" onclick="mostrarCarta()">
+            Ver más... 💌
+        </button>
+    </div>
+
+    <!-- Sección de Carta -->
+    <div id="carta">
+        <div class="contenedor-carta">
+            <div class="decoracion-carta" style="top: 10px; left: 10px;">🌹</div>
+            <div class="decoracion-carta" style="top: 10px; right: 10px;">🌹</div>
+            <div class="decoracion-carta" style="bottom: 10px; left: 10px;">🌸</div>
+            <div class="decoracion-carta" style="bottom: 10px; right: 10px;">🌸</div>
+            
+            <h2 class="titulo-carta">Para la Mejor Mamá del Mundo 💖</h2>
+            
+            <div class="texto-carta">
+                <!-- ============================================ -->
+                <!-- AQUÍ PUEDES ESCRIBIR TUS PROPIAS PALABRAS   -->
+                <!-- ============================================ -->
+                
+                <p>Querida mamá,</p>
+                
+                <p>Primero que nada, FELIZ CUMPLEAÑOS MAMI ✨💖 hoy te celebramos un año
+                   de vida y quiero agradecerte por todo lo que haces y sigues haciendo por
+                   nosotros, eres la mejor mamá del mundo ❤️‍🩹 y espero Dios te bendiga y te
+                   muchos años mas de vida, para disfrutar más de tu compañia, de tus bromas
+                   de tus locuras, de tus abrazos, de tus regaños, eres todo para mí Mamá
+                   y siento miedo, por que cada vez que cumples años, se que te va quedando menos
+                   tiempo, pero por eso trato de disfrutar todo el tiempo que pasamos juntos, perdona
+                   por ser inmaduro a veces, pero es que no quiero crecer sin ti a mi lado, eres mi ejemplo
+                   a seguir, TE AMO MAMI con todo mi corazón 💕.</p> 
+                
+                <!-- ============================================ -->
+            </div>
+            
+            <div class="firma">
+                Con todo mi amor,<br>
+                Adonay 💕
+            </div>
+            
+            <button class="boton-volver" onclick="volverAnimacion()">
+                ← Volver a la animación
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Crear confeti
+        function crearConfeti() {
+            const colores = ['#FFD700', '#FF69B4', '#00CED1', '#FF6347', '#9370DB', '#32CD32'];
+            const formas = ['●', '■', '▲', '★', '♥'];
+            
+            for (let i = 0; i < 50; i++) {
+                const confeti = document.createElement('div');
+                confeti.className = 'confeti';
+                confeti.style.left = Math.random() * 100 + 'vw';
+                confeti.style.background = colores[Math.floor(Math.random() * colores.length)];
+                confeti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confeti.style.animationDelay = Math.random() * 5 + 's';
+                confeti.textContent = formas[Math.floor(Math.random() * formas.length)];
+                confeti.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                confeti.style.background = 'transparent';
+                confeti.style.color = colores[Math.floor(Math.random() * colores.length)];
+                
+                document.getElementById('animacion').appendChild(confeti);
+            }
+        }
+
+        function mostrarCarta() {
+            document.getElementById('animacion').style.display = 'none';
+            document.getElementById('carta').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function volverAnimacion() {
+            document.getElementById('carta').style.display = 'none';
+            document.getElementById('animacion').style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+
+        // Iniciar confeti al cargar
+        window.onload = function() {
+            crearConfeti();
+        };
+    </script>
+
+</body>
+</html>
